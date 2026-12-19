@@ -1,0 +1,26 @@
+name: Build
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Unzip and build
+        run: |
+          unzip -q ChiCaGo-ALPHA.zip
+          cd ChiCaGo-ALPHA-1.0
+          chmod +x gradlew
+          ./gradlew build -x test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChiCaGo-ALPHA
+          path: |
+            ChiCaGo-ALPHA-1.0/build/libs/*.jar
+            !ChiCaGo-ALPHA-1.0/build/libs/*-sources.jar
